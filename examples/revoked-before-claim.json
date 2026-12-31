@@ -1,0 +1,132 @@
+{
+  "coreVersion": "1.0-draft.1",
+  "profileVersion": "governed-read:0.1-draft.1",
+  "bindingVersion": "json-file:0.1-draft.1",
+  "requiredExtensions": [],
+  "tenantId": "demo-tenant",
+  "requestId": "before-request",
+  "intentId": "before-intent",
+  "release": {
+    "kind": "SemanticRelease",
+    "id": "sales-r1",
+    "issuerId": "publisher-a",
+    "sourceId": "orders",
+    "sourceRevision": "revision-1",
+    "target": "sales",
+    "definitionRef": "definition-1",
+    "reviewRef": "review-1",
+    "dependenciesRef": "inputs-1",
+    "unit": "rows",
+    "grain": "row",
+    "zone": "UTC",
+    "start": "2026-11-24T00:00:00Z",
+    "end": "2026-12-01T00:00:00Z",
+    "status": "paid"
+  },
+  "request": {
+    "kind": "AuthorizationRequest",
+    "messageId": "before-message",
+    "scope": {
+      "callerId": "client-a",
+      "principalId": "analyst-a",
+      "agentId": "agent-a",
+      "delegationRef": "delegation-a",
+      "audienceId": "reader-a",
+      "recipientId": "team-a"
+    },
+    "action": {
+      "operation": "COUNT_ROWS",
+      "target": "sales",
+      "releaseId": "sales-r1",
+      "purpose": "weekly-report",
+      "status": "paid",
+      "maxAttempts": 1,
+      "maxRows": 1
+    }
+  },
+  "decision": {
+    "kind": "AuthorizationDecision",
+    "messageId": "before-decision",
+    "inReplyTo": "before-message",
+    "issuerId": "authority-a",
+    "decision": "allow",
+    "reason": "APPROVED",
+    "checkedAt": "2026-12-01T08:59:00Z",
+    "policyRevision": "policy-3",
+    "contractId": "before-contract"
+  },
+  "contract": {
+    "kind": "ApprovalContract",
+    "id": "before-contract",
+    "issuerId": "authority-a",
+    "decisionId": "before-decision",
+    "scope": {
+      "callerId": "client-a",
+      "principalId": "analyst-a",
+      "agentId": "agent-a",
+      "delegationRef": "delegation-a",
+      "audienceId": "reader-a",
+      "recipientId": "team-a"
+    },
+    "action": {
+      "operation": "COUNT_ROWS",
+      "target": "sales",
+      "releaseId": "sales-r1",
+      "purpose": "weekly-report",
+      "status": "paid",
+      "maxAttempts": 1,
+      "maxRows": 1
+    },
+    "authorityRef": "before-grant",
+    "policyRevision": "policy-3",
+    "validFrom": "2026-12-01T08:59:00Z",
+    "expiresAt": "2026-12-01T10:00:00Z",
+    "obligations": [
+      "executor:tenant-window-status",
+      "executor:claim-once",
+      "discloser:recheck-recipient"
+    ]
+  },
+  "reports": [
+    {
+      "kind": "ExecutionReport",
+      "messageId": "before-report-1",
+      "inReplyTo": "before-decision",
+      "sequence": 1,
+      "previousReportId": null,
+      "receipt": {
+        "kind": "EvidenceReceipt",
+        "id": "before-receipt-1",
+        "issuerId": "reporter-a",
+        "observer": "executor",
+        "reportId": "before-report-1",
+        "decisionId": "before-decision",
+        "contractId": "before-contract",
+        "releaseId": "sales-r1",
+        "sequence": 1,
+        "previousReceiptId": null,
+        "event": "CLAIM_BLOCKED",
+        "reason": "ACCESS_REVOKED",
+        "recordedAt": "2026-12-01T09:01:00Z",
+        "observationRef": "before-observation-1",
+        "backendRef": null,
+        "resultSourceRef": null,
+        "deliveryRef": null,
+        "gaps": []
+      }
+    }
+  ],
+  "queries": [
+    {
+      "kind": "StatusQuery",
+      "messageId": "before-lookup",
+      "inReplyTo": "before-message",
+      "intentId": "before-intent",
+      "lookupRef": "before-inspection",
+      "lostClaimAck": false,
+      "stage": "claim",
+      "outcome": "STATUS_ONLY",
+      "originalMessageId": "before-report-1"
+    }
+  ]
+}
