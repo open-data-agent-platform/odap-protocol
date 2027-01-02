@@ -6,6 +6,9 @@ Unlike [R1](README.md), the claim is spent and the job succeeded.
 The recipient loses access before transfer. The final refusal must not turn
 the success into a failed job or erase it. See [GR-02](../../profiles/governed-read.md#gr-02-evidence-and-delivery).
 
+For separate file, origin, execution and delivery findings on one pinned
+history, see the [five-part evidence review](EVIDENCE.md).
+
 ## Rehearse locally
 
 From the repository root, use Python 3.12 with SQLite. Keep the original LF
