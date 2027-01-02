@@ -88,3 +88,22 @@ that a query ran, was blocked, or disclosed data.
 
 Maintainer regression only: `python -I -B conformance/exchange/test_coordinate.py`
 uses the bundled reader for both sides. It is not the receiver exercise.
+
+## Optional reference reply
+
+For a maintainer comparison, substitute the trusted round and **this direction's**
+digests from the prepare step. Use the same environment as above. For the other
+direction replace all four occurrences of `b-to-a` and use its own pins.
+
+```sh
+python -I -B conformance/exchange/respond.py exercise/b-to-a exercise/b-to-a.control.json b-to-a RUN BATCH CONTROL_SHA256 exercise/b-to-a.reply.json
+python -I -B conformance/exchange/test_respond.py
+```
+
+The [Python reader](../python/README.md) evaluates the original bytes and
+control scopes without importing the coordinator or reading expected answers.
+Use a new output file outside the packet. Exit 0 means eight rows **written**,
+not eight successful reads. Exit 1 leaves an incomplete reply (no F8 without
+an accepted F1); exit 2 means no usable reply. Only pass `replySha256` from a
+written or incomplete reply to the coordinator. Keep this code out of independent
+handoffs. Neither this tool nor the file comparison verifies external effects.
