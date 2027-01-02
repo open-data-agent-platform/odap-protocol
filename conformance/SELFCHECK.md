@@ -7,6 +7,9 @@ exercises together. This is a check of the published kit, **not a test of
 your implementation**. No Gateway, service, account or existing database
 is required. It does not test the separate HTTP proposal.
 
+For CPython 3.12 on Windows x86-64, the optional [pinned installation](python/WHEELS.md)
+checks all six wheel digests and the offline installation report.
+
 ## Run
 
 Use a clean checkout with the original LF examples and schema. From the
