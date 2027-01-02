@@ -1,0 +1,399 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ODAP Governed Read status inspection",
+    "version": "0.1-draft.1",
+    "description": "Optional Inspector binding proposal. No deployed service or invocation path."
+  },
+  "servers": [
+    {
+      "url": "https://inspector.invalid",
+      "description": "Non-operational placeholder. No production endpoint."
+    }
+  ],
+  "paths": {
+    "/odap/status": {
+      "post": {
+        "operationId": "inspectReadStatus",
+        "summary": "Inspect a prior attempt without executing or disclosing results",
+        "description": "Draft only. Require authenticated transport and independently verified current inspection rights. Preserve opaque identifiers and never dereference lookupRef. See H-01 through H-05 in the accompanying binding.",
+        "security": [
+          {
+            "clientCertificate": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "At most 4096 UTF-8 bytes. No content coding, duplicate members, byte order mark or prefilled answer.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "coreVersion",
+                  "profileVersion",
+                  "bindingVersion",
+                  "requiredExtensions",
+                  "tenantId",
+                  "requestId",
+                  "kind",
+                  "messageId",
+                  "inReplyTo",
+                  "intentId",
+                  "lookupRef",
+                  "lostClaimAck",
+                  "stage"
+                ],
+                "properties": {
+                  "coreVersion": {
+                    "const": "1.0-draft.1"
+                  },
+                  "profileVersion": {
+                    "const": "governed-read:0.1-draft.1"
+                  },
+                  "bindingVersion": {
+                    "const": "http-status:0.1-draft.1"
+                  },
+                  "requiredExtensions": {
+                    "type": "array",
+                    "maxItems": 0
+                  },
+                  "tenantId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                    "not": {
+                      "pattern": "[\\r\\n]"
+                    }
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                    "not": {
+                      "pattern": "[\\r\\n]"
+                    }
+                  },
+                  "kind": {
+                    "const": "StatusQuery"
+                  },
+                  "messageId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                    "not": {
+                      "pattern": "[\\r\\n]"
+                    }
+                  },
+                  "inReplyTo": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                    "not": {
+                      "pattern": "[\\r\\n]"
+                    }
+                  },
+                  "intentId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                        "not": {
+                          "pattern": "[\\r\\n]"
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "lookupRef": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                    "not": {
+                      "pattern": "[\\r\\n]"
+                    }
+                  },
+                  "lostClaimAck": {
+                    "type": "boolean"
+                  },
+                  "stage": {
+                    "enum": [
+                      "decision",
+                      "claim",
+                      "dispatch",
+                      "job",
+                      "delivery"
+                    ]
+                  }
+                },
+                "if": {
+                  "properties": {
+                    "intentId": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "stage": {
+                      "const": "claim"
+                    },
+                    "lostClaimAck": {
+                      "const": true
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "delivery": {
+                  "value": {
+                    "coreVersion": "1.0-draft.1",
+                    "profileVersion": "governed-read:0.1-draft.1",
+                    "bindingVersion": "http-status:0.1-draft.1",
+                    "requiredExtensions": [],
+                    "tenantId": "demo-tenant",
+                    "requestId": "after-request",
+                    "kind": "StatusQuery",
+                    "messageId": "after-lookup",
+                    "inReplyTo": "after-message",
+                    "intentId": "after-intent",
+                    "lookupRef": "after-inspection",
+                    "lostClaimAck": false,
+                    "stage": "delivery"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Reference only or the uniform unavailable response. Never a grant.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "outcome",
+                        "originalMessageId"
+                      ],
+                      "properties": {
+                        "outcome": {
+                          "const": "STATUS_ONLY"
+                        },
+                        "originalMessageId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128,
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                          "not": {
+                            "pattern": "[\\r\\n]"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "outcome",
+                        "originalMessageId"
+                      ],
+                      "properties": {
+                        "outcome": {
+                          "const": "STATUS_UNAVAILABLE"
+                        },
+                        "originalMessageId": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "examples": {
+                  "visible": {
+                    "value": {
+                      "outcome": "STATUS_ONLY",
+                      "originalMessageId": "after-report-4"
+                    }
+                  },
+                  "unavailable": {
+                    "value": {
+                      "outcome": "STATUS_UNAVAILABLE",
+                      "originalMessageId": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed or invalid input.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "code"
+                  ],
+                  "properties": {
+                    "code": {
+                      "const": "INVALID_MESSAGE"
+                    }
+                  }
+                },
+                "examples": {
+                  "failure": {
+                    "value": {
+                      "code": "INVALID_MESSAGE"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body exceeds the transport limit.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "code"
+                  ],
+                  "properties": {
+                    "code": {
+                      "const": "INVALID_MESSAGE"
+                    }
+                  }
+                },
+                "examples": {
+                  "failure": {
+                    "value": {
+                      "code": "INVALID_MESSAGE"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media type or content coding.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "code"
+                  ],
+                  "properties": {
+                    "code": {
+                      "const": "UNSUPPORTED"
+                    }
+                  }
+                },
+                "examples": {
+                  "failure": {
+                    "value": {
+                      "code": "UNSUPPORTED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unsupported version or required extension.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "code"
+                  ],
+                  "properties": {
+                    "code": {
+                      "const": "UNSUPPORTED"
+                    }
+                  }
+                },
+                "examples": {
+                  "failure": {
+                    "value": {
+                      "code": "UNSUPPORTED"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "clientCertificate": {
+        "type": "mutualTLS",
+        "description": "Deployment-specific trust anchors. Client authentication alone does not authorize inspection."
+      }
+    }
+  }
+}

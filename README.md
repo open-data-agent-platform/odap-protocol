@@ -116,7 +116,7 @@ consumes one even if dispatch is stopped. Unknown monetary cost is not zero.
 | Catalog or semantic layer | Publish definitions | Does the deployed definition match the approved revision? |
 | Query engine | Run the bounded read | What ran, and may the recipient receive its result now? |
 
-A tool call is not proof of permission. The draft specifies neither an MCP binding nor a network API.
+A tool call is not proof of permission. The original snapshot defines neither an MCP binding nor a network API.
 Compatibility with a particular framework or platform needs its own evidence.
 
 ## Maturity and versions
@@ -132,6 +132,10 @@ The proposed requirements live in the draft documents, not in this overview.
 | [JSON Schema][schema] | Draft 2020-12 | Schema dialect for the trace, not the protocol version |
 
 These artifacts are under review. The file binding is for offline inspection, not live execution.
+
+**Separate proposal:** [HTTP status inspection](bindings/http-status/README.md) and
+[OpenAPI](bindings/http-status/openapi.json) cover read-only lookups after a lost reply.
+Try the offline access and revocation checks. No service is deployed by this proposal.
 
 ## ODAP ecosystem
 
