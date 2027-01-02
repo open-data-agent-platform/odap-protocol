@@ -29,6 +29,18 @@
 | 不同实现之间的[双向交换](conformance/exchange/README.zh-CN.md) | 待验证 | 工具已发布，尚无据此确认的独立实现组合及双向结果。[提交复跑反馈](https://github.com/open-data-agent-platform/odap-protocol/issues/6)。 |
 | 名录收录、在线 HTTP 与 MCP 调用 | 范围外 | 收录不等于符合协议。文件绑定未定义在线接口。 |
 
+## 补充实测：两个离线读取器
+
+2027 年 1 月 2 日，同一维护方使用[协议 868c7bd](https://github.com/open-data-agent-platform/odap-protocol/blob/868c7bd6086005c3e21dc03e9803312924dbfa89/conformance/exchange/README.zh-CN.md)和[网关 fdd6480](https://github.com/open-data-agent-platform/odap-gateway/blob/fdd648032d515323a965877cfb2bb574cb772252/examples/governed-read/protocol-files/README.zh-CN.md)完成合成文件演练。
+**网关离线示例**可以读取协议演练包。它不调用网关原生验证器，也不将之前的网关导出转换为协议轨迹。
+
+1. 按上方协议说明使用 Python 3.12.16 和 jsonschema 4.26.0 新建轮次，分方向保留摘要。
+2. 正向 `a-to-b` 使用网关示例和 Node.js 24.22.1；反向 `b-to-a` 使用[协议参考回件工具](conformance/exchange/respond.py)。两端使用各自的文件包读取同一组八个案例，保留两份回件。
+3. 按上述顺序，将两个回件摘要交给[协调器](conformance/exchange/README.zh-CN.md)比较。两方向批次不同，应比较各项结论，不要求回件摘要相同。
+
+在 Windows x64 上，两端读取和比较均退出 0。双方八项状态及各判断字段均与预期一致。F1、F2 引用相符，F3 拒绝重复键，F4 指出不支持的扩展，F5 识别收件人冲突，F6 指出历史缺口，F7 拒绝非法流转，F8 识别原件重放。无缺行、待澄清项或两端分歧。
+来源、执行及交付仍为证据不足。报告中 `fileMatch` 为真，`independentReview` 和 `interoperability` 均为空。两个方向的输入都由同一协调器产生，并非两方独立产出。此结果不增加 R1 至 R8 行为实证，也不改变网关原件解析失败的结论。
+
 ## 复跑步骤
 
 1. 使用 Node.js 24.22.1，按[固定版本网关指南](https://github.com/open-data-agent-platform/odap-gateway/tree/5972158a5e27aec546793fb6fe8d53947161aa6e/examples/governed-read/paid-orders)安装并构建到新目录。

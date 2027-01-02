@@ -31,6 +31,34 @@ script and report accompany this matrix; they were not part of the original prop
 | [Two-way exchange](conformance/exchange/README.md) between independent implementations | Pending | Tooling is available. No independent implementation pair or two-way outcome is established here. [Report a run](https://github.com/open-data-agent-platform/odap-protocol/issues/6). |
 | Directory listings, live HTTP and MCP calls | Outside scope | A listing is not conformance. This file binding does not define a live API. |
 
+## Additional observation: two offline readers
+
+On 2027-01-02 the same maintainers ran the synthetic file exercise with
+[Protocol 868c7bd](https://github.com/open-data-agent-platform/odap-protocol/tree/868c7bd6086005c3e21dc03e9803312924dbfa89/conformance/exchange) and
+[Gateway fdd6480](https://github.com/open-data-agent-platform/odap-gateway/tree/fdd648032d515323a965877cfb2bb574cb772252/examples/governed-read/protocol-files).
+The **Gateway example** reads Protocol packets. It does not use the native
+Gateway verifier or turn the earlier Gateway export into a Protocol trace.
+
+1. Use the linked Protocol instructions with Python 3.12.16 and jsonschema
+   4.26.0. Prepare a new round and keep its direction-specific pins.
+2. Follow the Gateway example with Node.js 24.22.1 for `a-to-b`. Use
+   [the Protocol responder](conformance/exchange/respond.py) for `b-to-a`.
+   Each reads its own packet of the same eight cases. Preserve both replies.
+3. Run the [coordinator](conformance/exchange/README.md#compare) with the two
+   reply digests in that order. Compare findings, not reply digests: each
+   direction has its own batch.
+
+Both receivers and the comparison exited 0 on Windows x64. The receivers
+matched all eight expected file outcomes and all finding fields. F1 and F2
+linked; F3 rejected duplicate keys; F4 rejected an unsupported extension;
+F5 contradicted the recipient link; F6 exposed a history gap; F7 rejected
+the transition; F8 recognized an exact replay. There were no missing rows,
+ambiguities or disagreements. Origin, execution and delivery remained
+`INSUFFICIENT_EVIDENCE`. The report had `fileMatch: true` but null
+`independentReview` and `interoperability`. Both inputs came from one
+coordinator, not two independent producers. This adds no R1–R8 behavior
+evidence and does not change the native export failure.
+
 ## Reproduce the observation
 
 1. Use the [pinned Gateway checkout](https://github.com/open-data-agent-platform/odap-gateway/tree/5972158a5e27aec546793fb6fe8d53947161aa6e/examples/governed-read/paid-orders) with Node.js 24.22.1.
