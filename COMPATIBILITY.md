@@ -27,7 +27,7 @@ script and report accompany this matrix; they were not part of the original prop
 | Unmodified Gateway rerun → [B-01](bindings/json.md) | Failed | `INVALID_MESSAGE`, exit 1. No version tuple or required extensions at the root. No B-02 linkage or B-03 external evidence conclusion. |
 | Gateway → mapped F1/F2/F5 | Pending | No mapping applied. A multi-scenario amount calculation is not a single count history. Do not insert missing events, actors or permissions. |
 | Protocol file → Gateway verifier | Not tested | No reverse-direction result follows from the native export check. |
-| [Behavior reviewers](conformance/behavior/README.md) → implementation evidence | Partial | R1–R6 tools published. R7 (tenant boundary) and R8 (status visibility) have proposed outcomes, not runnable reviewers in the pinned snapshot. Gateway behavior not measured by this comparison. |
+| [Behavior reviewers](conformance/behavior/README.md) → implementation evidence | Partial | R1–R6 tools published. R7 (tenant boundary) and R8 (status visibility) have proposed outcomes, not runnable reviewers in the pinned snapshot. [R7–R8 reviewers](conformance/behavior/ACCESS.md) were added after that snapshot. Gateway behavior not measured by this comparison. |
 | [Two-way exchange](conformance/exchange/README.md) between independent implementations | Pending | Tooling is available. No independent implementation pair or two-way outcome is established here. [Report a run](https://github.com/open-data-agent-platform/odap-protocol/issues/6). |
 | Directory listings, live HTTP and MCP calls | Outside scope | A listing is not conformance. This file binding does not define a live API. |
 

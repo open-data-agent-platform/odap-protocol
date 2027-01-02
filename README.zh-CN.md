@@ -156,7 +156,7 @@ flowchart TD
 | --- | --- |
 | 草案已定义 | [八项文件检查与八个行为场景][cases]，附预期结果 |
 | 文件自查 | [复跑 F1 至 F8](conformance/python/README.zh-CN.md)。[固定版本](COMPATIBILITY.zh-CN.md)八项均符合预期，包括应拒绝的反例。 |
-| 行为核对 | 已有 [R1](conformance/behavior/README.zh-CN.md)、[R2](conformance/behavior/DELIVERY.zh-CN.md)、[R3](conformance/behavior/CONTENTION.zh-CN.md)、[R4](conformance/behavior/DEPLOYMENT.zh-CN.md)、[R5](conformance/behavior/RECOVERY.zh-CN.md)、[R6](conformance/behavior/ACKNOWLEDGMENT.zh-CN.md) 工具。该快照中 R7、R8 仅定义了预期。 |
+| 行为核对 | 已有 [R1](conformance/behavior/README.zh-CN.md)、[R2](conformance/behavior/DELIVERY.zh-CN.md)、[R3](conformance/behavior/CONTENTION.zh-CN.md)、[R4](conformance/behavior/DEPLOYMENT.zh-CN.md)、[R5](conformance/behavior/RECOVERY.zh-CN.md)、[R6](conformance/behavior/ACKNOWLEDGMENT.zh-CN.md)、[R7 至 R8](conformance/behavior/ACCESS.zh-CN.md) 工具。核对工具可用不代表实现已经通过验证。 |
 | 网关预览版 | [已付款订单演练原件](COMPATIBILITY.zh-CN.md)不能直接解析为单次受控读取历史。本次未测试策略执行。 |
 | 文件交换 | 已有[双向演练工具](conformance/exchange/README.zh-CN.md)。尚未证实独立实现互操作、完整覆盖或认证。 |
 

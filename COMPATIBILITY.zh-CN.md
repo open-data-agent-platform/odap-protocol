@@ -25,7 +25,7 @@
 | 网关复跑原件 → [文件解析 B-01](bindings/json.md) | 失败 | 返回 `INVALID_MESSAGE`，退出码 1。顶层缺版本组合和必需扩展声明。不能据此判断 B-02 引用关系和 B-03 外部证据。 |
 | 网关 → 映射后的 F1、F2、F5 | 待验证 | 本次未转换。多场景金额计算不等于单次计数历史。不得补造事件、身份或授权。 |
 | 协议文件 → 网关核验器 | 未测试 | 原件导入结果不能推断反向结果。 |
-| [行为核对工具](conformance/behavior/README.zh-CN.md) → 实现证据 | 部分具备 | 已发布 R1 至 R6 工具。固定快照中，R7（租户边界）、R8（状态可见性）有预期，尚无可运行核对器。本次未测网关行为。 |
+| [行为核对工具](conformance/behavior/README.zh-CN.md) → 实现证据 | 部分具备 | 已发布 R1 至 R6 工具。固定快照中，R7（租户边界）、R8（状态可见性）有预期，尚无可运行核对器。[R7、R8 工具](conformance/behavior/ACCESS.zh-CN.md)在该快照之后提供。本次未测网关行为。 |
 | 不同实现之间的[双向交换](conformance/exchange/README.zh-CN.md) | 待验证 | 工具已发布，尚无据此确认的独立实现组合及双向结果。[提交复跑反馈](https://github.com/open-data-agent-platform/odap-protocol/issues/6)。 |
 | 名录收录、在线 HTTP 与 MCP 调用 | 范围外 | 收录不等于符合协议。文件绑定未定义在线接口。 |
 
