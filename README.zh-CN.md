@@ -12,7 +12,7 @@ ODAP 提出一套不绑定特定厂商的规则，让企业能回答三个问题
 
 **核心协议 v1.0-draft.1 · 2026 年 12 月 31 日公开征求意见，尚未批准为正式标准。**
 
-[阅读核心规范][core] · [对照两个案例][cases] · [兼容性矩阵](COMPATIBILITY.zh-CN.md) · [评议草案][proposal] · [参与独立实现][q6]
+[阅读核心规范][core] · [对照两个案例][cases] · [离线复跑全部文件与行为用例](conformance/SELFCHECK.zh-CN.md) · [兼容性矩阵](COMPATIBILITY.zh-CN.md) · [评议草案][proposal] · [参与独立实现][q6]
 
 ### 为什么需要 ODAP？
 
