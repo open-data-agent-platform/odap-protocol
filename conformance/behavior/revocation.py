@@ -59,6 +59,10 @@ def read_local(path):
 
 
 def read_channel(path, channel, pin):
+    return read_window(path, channel, pin, FIELDS[channel], END)
+
+
+def read_window(path, channel, pin, fields, end):
     try:
         window = json.loads(read_local(path).decode("utf-8"), object_pairs_hook=unique,
                             parse_float=reject_number, parse_constant=reject_number)
@@ -68,18 +72,18 @@ def read_channel(path, channel, pin):
             or window["pin"] != pin or window["channel"] != channel):
         return None, "UNBOUND_WINDOW"
     rows, through = window["records"], window["coveredThrough"]
-    if not isinstance(rows, list) or len(rows) > 64 or type(through) is not int or not 0 <= through <= END:
+    if not isinstance(rows, list) or len(rows) > 64 or type(through) is not int or not 0 <= through <= end:
         return None, "INVALID_WINDOW"
     last = 0
     for row in rows:
-        if (not isinstance(row, dict) or set(row) != FIELDS[channel] | {"step"}
+        if (not isinstance(row, dict) or set(row) != fields | {"step"}
                 or type(row["step"]) is not int or not last < row["step"] <= through
                 or any(not isinstance(row[k], str) or not IDENTIFIER.fullmatch(row[k])
-                       for k in FIELDS[channel])):
+                       for k in fields)):
             return None, "INVALID_OBSERVATION"
         last = row["step"]
     # A partial log cannot establish absence, but can show an actual effect.
-    return rows, None if through == END else "SHORT_WINDOW"
+    return rows, None if through == end else "SHORT_WINDOW"
 
 
 def compare(run_id, directory):
