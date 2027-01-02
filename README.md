@@ -14,7 +14,7 @@ without having to adopt the same gateway.
 
 **Core v1.0-draft.1 · Public review · 31 December 2026.** Not a ratified standard.
 
-[Read the specification][core] · [Compare two traces][cases] · [Review the proposal][proposal] · [Build an independent implementation][q6]
+[Read the specification][core] · [Compare two traces][cases] · [Compatibility matrix](COMPATIBILITY.md) · [Review the proposal][proposal] · [Build an independent implementation][q6]
 
 ### Why ODAP?
 
@@ -157,8 +157,10 @@ The schema can still accept the file. The binding check must reject the scope mi
 | Status | Scope |
 | --- | --- |
 | Defined in the draft | [Eight file checks and eight behavior scenarios][cases] with proposed outcomes |
-| Available for exploration | Synthetic traces and a separately versioned [Gateway preview][gateway] |
-| Not established | Complete conformance coverage, independent interoperability and certification |
+| File self-check | [Run F1–F8](conformance/python/README.md). All eight matched their expected outcomes on the [pinned reader](COMPATIBILITY.md), including expected refusals. |
+| Behavior | [R1](conformance/behavior/README.md), [R2](conformance/behavior/DELIVERY.md), [R3](conformance/behavior/CONTENTION.md), [R4](conformance/behavior/DEPLOYMENT.md), [R5](conformance/behavior/RECOVERY.md) and [R6](conformance/behavior/ACKNOWLEDGMENT.md) reviewers are available. R7 and R8 have proposed outcomes only in that snapshot. |
+| Gateway preview | The [unaltered paid-orders export](COMPATIBILITY.md) failed direct parsing as a single Governed Read history. This does not test enforcement. |
+| Exchange | [Two-way exercise](conformance/exchange/README.md) available. Independent interoperability, complete coverage and certification are not established. |
 
 To test behavior, compare the authorization ledger, backend observations and recipient outputs.
 For interoperability, exchange in both directions without sharing core governance logic.

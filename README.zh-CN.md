@@ -12,7 +12,7 @@ ODAP 提出一套不绑定特定厂商的规则，让企业能回答三个问题
 
 **核心协议 v1.0-draft.1 · 2026 年 12 月 31 日公开征求意见，尚未批准为正式标准。**
 
-[阅读核心规范][core] · [对照两个案例][cases] · [评议草案][proposal] · [参与独立实现][q6]
+[阅读核心规范][core] · [对照两个案例][cases] · [兼容性矩阵](COMPATIBILITY.zh-CN.md) · [评议草案][proposal] · [参与独立实现][q6]
 
 ### 为什么需要 ODAP？
 
@@ -155,8 +155,10 @@ flowchart TD
 | 状态 | 范围 |
 | --- | --- |
 | 草案已定义 | [八项文件检查与八个行为场景][cases]，附预期结果 |
-| 已有探索材料 | 合成档案及单独管理版本的[参考网关预览版][gateway] |
-| 尚未证实 | 完整一致性覆盖、独立实现之间的互操作和认证 |
+| 文件自查 | [复跑 F1 至 F8](conformance/python/README.zh-CN.md)。[固定版本](COMPATIBILITY.zh-CN.md)八项均符合预期，包括应拒绝的反例。 |
+| 行为核对 | 已有 [R1](conformance/behavior/README.zh-CN.md)、[R2](conformance/behavior/DELIVERY.zh-CN.md)、[R3](conformance/behavior/CONTENTION.zh-CN.md)、[R4](conformance/behavior/DEPLOYMENT.zh-CN.md)、[R5](conformance/behavior/RECOVERY.zh-CN.md)、[R6](conformance/behavior/ACKNOWLEDGMENT.zh-CN.md) 工具。该快照中 R7、R8 仅定义了预期。 |
+| 网关预览版 | [已付款订单演练原件](COMPATIBILITY.zh-CN.md)不能直接解析为单次受控读取历史。本次未测试策略执行。 |
+| 文件交换 | 已有[双向演练工具](conformance/exchange/README.zh-CN.md)。尚未证实独立实现互操作、完整覆盖或认证。 |
 
 验证行为时，需要比对授权账、后端观测和收件端输出。
 验证互操作时，双方不共享核心治理逻辑，双向交换并保留原件。
