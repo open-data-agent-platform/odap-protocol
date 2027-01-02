@@ -29,6 +29,23 @@
 | 不同实现之间的[双向交换](conformance/exchange/README.zh-CN.md) | 待验证 | 工具已发布，尚无据此确认的独立实现组合及双向结果。[提交复跑反馈](https://github.com/open-data-agent-platform/odap-protocol/issues/6)。 |
 | 名录收录、在线 HTTP 与 MCP 调用 | 范围外 | 收录不等于符合协议。文件绑定未定义在线接口。 |
 
+## 单次计数领取的原生格式差异
+
+**2027 年 1 月 2 日，维护方实测。** 按[网关 83f4525 的导出步骤](https://github.com/open-data-agent-platform/odap-gateway/blob/83f4525e235f7a53a1c1dc63a8ac0a6ac281f112/examples/governed-read/protocol-files/README.zh-CN.md)和本版本的 [Python 环境说明](conformance/python/README.zh-CN.md)准备。仅使用成功导出的合成原件，单独保管打印的摘要。不要使用客户数据。在协议根目录替换下列路径与摘要；不带选项时仍按原已支付订单包处理。
+
+```sh
+python -I -B conformance/python/compare_export.py --monthly-count PATH_TO_COUNT_JSON SHA256
+```
+
+网关已用原生验证器核对自己的单请求导出。两次新导出的摘要不同，报告除输入摘要外一致。两次均**退出 1**，B-01 返回 `INVALID_MESSAGE`。退出 2 表示输入、摘要或对照检查有误，不能作为兼容性结论；退出 0 也只表示结构符合。工具只比较结构和部分关联，不替代原生验证，不核实签发者身份，不把 15 个原生顶层字段转换成协议轨迹。
+
+- 三个标识符符合结构要求。另两个同名字段 `release` 和 `contract` 的结构不兼容，缺少八个必需顶层字段。`missingScopeKeys` 只将协议范围字段名与原生契约的直接字段名比较，原件没有协议范围对象。按月统计活跃卡不等于统计已支付订单。
+- **F1**：生产方测试阻止了另一次已撤权的领取。该次没有读取导出，不能用已领取的原件证明阻止事件。
+- **F2**：一条待确认回执不能证明已观察结果或已作披露决定。执行与交付均未知，未定价不代表免费。
+- **F5**：替换租户、请求或意图未通过原生验证，但原件缺少接收人关联，无法据此判断替换接收人的情况。
+
+八项协议文件对照与原件分开。不能据此次比较认定原件通过 B-02 关联检查、R1 至 R8 行为验证或独立互通。
+
 ## 补充实测：两个离线读取器
 
 2027 年 1 月 2 日，同一维护方使用[协议 868c7bd](https://github.com/open-data-agent-platform/odap-protocol/blob/868c7bd6086005c3e21dc03e9803312924dbfa89/conformance/exchange/README.zh-CN.md)和[网关 fdd6480](https://github.com/open-data-agent-platform/odap-gateway/blob/fdd648032d515323a965877cfb2bb574cb772252/examples/governed-read/protocol-files/README.zh-CN.md)完成合成文件演练。

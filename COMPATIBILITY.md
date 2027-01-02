@@ -31,6 +31,40 @@ script and report accompany this matrix; they were not part of the original prop
 | [Two-way exchange](conformance/exchange/README.md) between independent implementations | Pending | Tooling is available. No independent implementation pair or two-way outcome is established here. [Report a run](https://github.com/open-data-agent-platform/odap-protocol/issues/6). |
 | Directory listings, live HTTP and MCP calls | Outside scope | A listing is not conformance. This file binding does not define a live API. |
 
+## Single count claim: native format gap
+
+**2027-01-02, maintainer observation.** Use the
+[Gateway capture at 83f4525](https://github.com/open-data-agent-platform/odap-gateway/blob/83f4525e235f7a53a1c1dc63a8ac0a6ac281f112/examples/governed-read/protocol-files/README.md#capture-a-single-native-count-claim)
+and the [Python setup](conformance/python/README.md) from this checkout.
+Require a successful synthetic capture and keep its printed digest separately.
+Run from the Protocol root, replacing the path and digest. Do not use customer
+data. Without the flag the comparator still expects the paid-orders replay.
+
+```sh
+python -I -B conformance/python/compare_export.py --monthly-count PATH_TO_COUNT_JSON SHA256
+```
+
+The Gateway verified its own one-request export. Two fresh captures with
+different digests gave identical findings apart from the input hash. Both
+returned **exit 1**, B-01 `INVALID_MESSAGE`. Exit 2 means invalid input,
+pin or controls, not a compatibility finding. Exit 0 would mean structure
+only. The tool compares layouts and selected links, not native validity or
+issuer identity. It does not copy any of the 15 root fields into a new trace.
+
+- Three IDs fit the JSON file schema. The other two shared names, `release`
+  and `contract`, have incompatible shapes. Eight required root fields are
+  absent. `missingScopeKeys` compares names against the flat native contract;
+  there is no Protocol scope. A card-month count is not a paid-order count.
+- **F1:** The producer test blocks a separate revoked claim. No read bundle
+  exists for that attempt. The exported claim cannot prove the blocked event.
+- **F2:** One pending receipt cannot prove a result or a release decision.
+  Execution and delivery are unknown. Unpriced does not mean free.
+- **F5:** A different tenant, request or intent failed native verification.
+  That does not test recipient substitution: the recipient link is absent.
+
+The eight file controls are separate from the capture. No B-02 linkage,
+R1–R8 behavior or independent interoperability follows from this comparison.
+
 ## Additional observation: two offline readers
 
 On 2027-01-02 the same maintainers ran the synthetic file exercise with
