@@ -6,6 +6,8 @@ Observation reviewer `access-review:0.1-draft.1` compares a controlled
 authority and inspector exercise. These are local test conventions for
 CP-01/03/06/08 and GR-01/03, not new protocol messages or an HTTP binding.
 
+For a two-hop chain and per-stage rechecks, use the separate [delegation exercise](DELEGATION.md).
+
 ## Reproduce
 
 Use Python 3.12 with SQLite, at the repository root. No installation, service,
