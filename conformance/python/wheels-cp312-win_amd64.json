@@ -1,0 +1,127 @@
+{
+  "developmentOnly": [],
+  "format": "odap-rehearsal-wheels:0.1-draft.1",
+  "independentReview": null,
+  "installationReportMatched": null,
+  "lockSha256": "855a7e9b48f49aca3940dcbb6c40e598af550423c061247657f3ebd2d8cba6f1",
+  "nestedNativeComponents": null,
+  "runtime": [
+    {
+      "bytes": 70706,
+      "declaredLicense": "MIT",
+      "direct": false,
+      "documentSha256": {
+        "attrs-26.2.0.dist-info/licenses/LICENSE": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f"
+      },
+      "file": "attrs-26.2.0-py3-none-any.whl",
+      "licenseFiles": [
+        "attrs-26.2.0.dist-info/licenses/LICENSE"
+      ],
+      "name": "attrs",
+      "nativeFiles": [],
+      "noticeFiles": [],
+      "registry": "https://pypi.org/pypi/attrs/26.2.0/json",
+      "sha256": "8ce5fc34601b12750c76ec11f80e940ae90a292b2f881d7f20a2a5a7a6a5f410",
+      "version": "26.2.0"
+    },
+    {
+      "bytes": 90630,
+      "declaredLicense": "MIT",
+      "direct": true,
+      "documentSha256": {
+        "jsonschema-4.26.0.dist-info/licenses/COPYING": "4f92a015a13c4d1a040bef018aa13430b4f1bc73b41b16bb846c346766de7439"
+      },
+      "file": "jsonschema-4.26.0-py3-none-any.whl",
+      "licenseFiles": [
+        "jsonschema-4.26.0.dist-info/licenses/COPYING"
+      ],
+      "name": "jsonschema",
+      "nativeFiles": [],
+      "noticeFiles": [],
+      "registry": "https://pypi.org/pypi/jsonschema/4.26.0/json",
+      "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+      "version": "4.26.0"
+    },
+    {
+      "bytes": 18437,
+      "declaredLicense": "MIT",
+      "direct": false,
+      "documentSha256": {
+        "jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+      },
+      "file": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "licenseFiles": [
+        "jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING"
+      ],
+      "name": "jsonschema-specifications",
+      "nativeFiles": [],
+      "noticeFiles": [],
+      "registry": "https://pypi.org/pypi/jsonschema-specifications/2025.9.1/json",
+      "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+      "version": "2025.9.1"
+    },
+    {
+      "bytes": 26766,
+      "declaredLicense": "MIT",
+      "direct": false,
+      "documentSha256": {
+        "referencing-0.37.0.dist-info/licenses/COPYING": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+      },
+      "file": "referencing-0.37.0-py3-none-any.whl",
+      "licenseFiles": [
+        "referencing-0.37.0.dist-info/licenses/COPYING"
+      ],
+      "name": "referencing",
+      "nativeFiles": [],
+      "noticeFiles": [],
+      "registry": "https://pypi.org/pypi/referencing/0.37.0/json",
+      "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+      "version": "0.37.0"
+    },
+    {
+      "bytes": 232860,
+      "declaredLicense": "MIT",
+      "direct": false,
+      "documentSha256": {
+        "rpds_py-2026.12.2.dist-info/licenses/LICENSE": "8bcb72c82ea8ae74802293c41d93ad7d51434001b0ae45a603a5af0f507aee0a"
+      },
+      "file": "rpds_py-2026.12.2-cp312-cp312-win_amd64.whl",
+      "licenseFiles": [
+        "rpds_py-2026.12.2.dist-info/licenses/LICENSE"
+      ],
+      "name": "rpds-py",
+      "nativeFiles": [
+        "rpds/rpds.cp312-win_amd64.pyd"
+      ],
+      "noticeFiles": [],
+      "registry": "https://pypi.org/pypi/rpds-py/2026.12.2/json",
+      "sha256": "8615a9994ed5b5f15d9be720a98e531c7716dbe535f87307b81138caaf616664",
+      "version": "2026.12.2"
+    },
+    {
+      "bytes": 45571,
+      "declaredLicense": "PSF-2.0",
+      "direct": false,
+      "documentSha256": {
+        "typing_extensions-4.16.0.dist-info/licenses/LICENSE": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+      },
+      "file": "typing_extensions-4.16.0-py3-none-any.whl",
+      "licenseFiles": [
+        "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+      ],
+      "name": "typing-extensions",
+      "nativeFiles": [],
+      "noticeFiles": [],
+      "registry": "https://pypi.org/pypi/typing-extensions/4.16.0/json",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "version": "4.16.0"
+    }
+  ],
+  "target": {
+    "implementation_name": "cpython",
+    "platform_machine": "AMD64",
+    "python_version": "3.12",
+    "sys_platform": "win32"
+  },
+  "vulnerabilityScan": null
+}
