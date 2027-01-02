@@ -14,7 +14,7 @@ without having to adopt the same gateway.
 
 **Core v1.0-draft.1 · Public review · 31 December 2026.** Not a ratified standard.
 
-[Read the specification][core] · [Compare two traces][cases] · [Compatibility matrix](COMPATIBILITY.md) · [Review the proposal][proposal] · [Build an independent implementation][q6]
+[Read the specification][core] · [Compare two traces][cases] · [Run the offline rehearsal](conformance/SELFCHECK.md) · [Compatibility matrix](COMPATIBILITY.md) · [Review the proposal][proposal] · [Build an independent implementation][q6]
 
 ### Why ODAP?
 
