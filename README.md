@@ -158,7 +158,7 @@ The schema can still accept the file. The binding check must reject the scope mi
 | --- | --- |
 | Defined in the draft | [Eight file checks and eight behavior scenarios][cases] with proposed outcomes |
 | File self-check | [Run F1–F8](conformance/python/README.md). All eight matched their expected outcomes on the [pinned reader](COMPATIBILITY.md), including expected refusals. |
-| Behavior | [R1](conformance/behavior/README.md), [R2](conformance/behavior/DELIVERY.md), [R3](conformance/behavior/CONTENTION.md), [R4](conformance/behavior/DEPLOYMENT.md), [R5](conformance/behavior/RECOVERY.md) and [R6](conformance/behavior/ACKNOWLEDGMENT.md) reviewers are available. R7 and R8 have proposed outcomes only in that snapshot. |
+| Behavior | [R1](conformance/behavior/README.md), [R2](conformance/behavior/DELIVERY.md), [R3](conformance/behavior/CONTENTION.md), [R4](conformance/behavior/DEPLOYMENT.md), [R5](conformance/behavior/RECOVERY.md), [R6](conformance/behavior/ACKNOWLEDGMENT.md) and [R7–R8](conformance/behavior/ACCESS.md) observation reviewers are available. A tool is not a verified implementation. |
 | Gateway preview | The [unaltered paid-orders export](COMPATIBILITY.md) failed direct parsing as a single Governed Read history. This does not test enforcement. |
 | Exchange | [Two-way exercise](conformance/exchange/README.md) available. Independent interoperability, complete coverage and certification are not established. |
 
