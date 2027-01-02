@@ -208,9 +208,14 @@ An audit record alone proves neither authorization nor safe execution.
 
 ### Licensing
 
-The [review snapshot][draft] contains no license file. Check permissions for the text, schema and examples
-before reuse or redistribution. This overview grants no additional rights, and a related project's license
-does not automatically apply to the draft.
+In this revision, original specification prose, documentation and diagrams use
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); code, schemas, synthetic
+fixtures and tests use [Apache-2.0](LICENSE). See [scope and exceptions](LICENSE-SPEC).
+Citing the revision is recommended for reproducibility, not an extra license condition.
+The [original review snapshot][draft] remains unchanged.
+
+See [contribution origin and review](CONTRIBUTING.md), [names and compatibility claims](TRADEMARKS.md)
+and [patent policy questions](PATENT-POLICY.md). No separate patent policy has been adopted.
 
 [core]: https://github.com/open-data-agent-platform/odap-protocol/blob/14f6b35c53aa9c26c0e22370e80644c8178ddf71/spec/core.md
 [profile]: https://github.com/open-data-agent-platform/odap-protocol/blob/14f6b35c53aa9c26c0e22370e80644c8178ddf71/profiles/governed-read.md
