@@ -135,3 +135,44 @@ include stale replies and a disclosing header. Synthetic snapshots are not
 an identity provider, durable journal, network test or proof of no business
 effects. Independent implementation and two-way verification remain open
 [here](https://github.com/open-data-agent-platform/odap-protocol/issues/6).
+
+## Optional local transport rehearsal
+
+[Transport review 0.1-draft.1](../../conformance/http-status/exercise_tls.py)
+adds a real mutual TLS handshake and HTTP/1.1 framing to the same synthetic
+Inspector. It does not change this binding or deploy an endpoint. Use the
+Python environment above, a private temporary directory and a trusted
+OpenSSL 3 command (tested with 3.5.6). Both commands accept
+`--openssl PATH` to select that executable. Never accept an executable
+or trust configuration from submitted evidence.
+
+```sh
+python -I -B conformance/http-status/exercise_tls.py
+python -I -B conformance/http-status/test_tls.py -v
+```
+
+The [local fixture](../../conformance/http-status/local_tls.py) creates
+a disposable test issuer, server and two client identities. The temporary
+files are removed after loading the TLS contexts. Only the test issuer is
+trusted. The host names are synthetic. All exchanges use local socket
+pairs; there is no configurable destination, deployed listener, production
+identity or change to the machine trust store.
+
+- No client certificate and a mismatched server name must stop during
+  authentication. Neither sends an HTTP query; snapshotReads is null.
+- A different authenticated client has no reader mapping. It receives
+  the same unavailable response without reading the inspection index.
+- On one authenticated connection, repeat the same F2 query through
+  absence, visibility and revocation. Each request must read a fresh
+  snapshot. Compare the HTTP status, complete parsed header list including
+  Content-Length, and body bytes to the fixed R8 controls.
+- Duplicate media headers, coding, 4097 bytes, malformed JSON and an
+  unsupported extension must fail before lookup (415, 415, 413, 400, 422).
+
+Require exit 0, matched true and all eleven cases. Exit 1 indicates a
+difference. Exit 2 means no usable comparison; a timeout, incomplete
+report or missing dependency is not a pass. The [regressions](../../conformance/http-status/test_tls.py)
+also cover stale replay, unexpected response metadata and connection loss.
+Do not infer zero business effects from snapshot counts. This fixed
+transport exercise is not a general HTTP server, deployment security test,
+independent implementation or demonstration of interoperability.
