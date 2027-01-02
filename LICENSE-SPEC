@@ -1,0 +1,28 @@
+ODAP Protocol: license scope
+
+Original specification text, explanatory prose and diagrams in this revision
+are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+This includes the Markdown documents under spec/, profiles/, bindings/ and
+conformance/, the READMEs and original documentation at the repository root.
+The license terms are at https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+For attribution, use the credited authors and notices supplied with the work,
+link to the source and license, and indicate changes. A suggested citation is
+"ODAP Protocol contributors, [document title], [source link], CC BY 4.0".
+Including a revision or tag helps reproducibility but is not an additional
+license condition.
+
+The following original implementation materials instead use Apache License,
+Version 2.0 (see LICENSE): JSON schemas, synthetic fixtures and data examples,
+source code, runnable examples (including embedded code samples), tests,
+dependency declarations and support scripts or configuration. In particular
+this covers schemas/*.json, examples/*.json and the Python, JSON and
+requirements files under conformance/. A diagram is documentation even
+when written in Mermaid. These are scopes by artifact, not a choice of either
+license for every file.
+
+License texts, external standards, quoted or third-party material and
+dependencies retain their own terms. Preserve applicable notices. These
+statements address this distribution, not rights in another repository,
+earlier snapshots or anyone else's material. They make no certification or
+additional patent commitment. See TRADEMARKS.md and PATENT-POLICY.md.

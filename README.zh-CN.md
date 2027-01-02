@@ -204,8 +204,12 @@ flowchart TD
 
 ### 许可
 
-[评议快照][draft]中没有许可文件。复用或再分发规范正文、结构约束和示例前，请分别确认权限。
-本页不授予额外权利，关联项目的许可不会自动适用于本草案。
+本版本的原创规范正文、说明及图示采用[知识共享署名 4.0 国际许可](https://creativecommons.org/licenses/by/4.0/)；
+代码、结构定义、合成数据与测试采用 [Apache-2.0](LICENSE)。详见[适用范围及例外](LICENSE-SPEC)。
+建议注明具体版本以便复现，这不是额外的许可条件。[原始评议快照][draft]保持不变。
+
+另见[贡献来源与评议](CONTRIBUTING.zh-CN.md)、[名称使用与兼容性声明](TRADEMARKS.zh-CN.md)及
+[专利政策讨论](PATENT-POLICY.zh-CN.md)。目前尚未采纳单独的专利政策。
 
 [core]: https://github.com/open-data-agent-platform/odap-protocol/blob/14f6b35c53aa9c26c0e22370e80644c8178ddf71/spec/core.md
 [profile]: https://github.com/open-data-agent-platform/odap-protocol/blob/14f6b35c53aa9c26c0e22370e80644c8178ddf71/profiles/governed-read.md
