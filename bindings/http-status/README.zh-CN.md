@@ -80,3 +80,21 @@ python -I -B conformance/http-status/test_status.py -v
 [演练程序](../../conformance/http-status/exercise.py)假定已完成安全路由，通过[进程内模型](../../conformance/http-status/inspect_status.py)对同一查询依次设置[原 R8](../../conformance/behavior/ACCESS.zh-CN.md)的无记录、可查和撤权条件，比较响应码、应用响应头和原始正文字节。
 预期依次为不可查、引用 `after-report-4`、不可查。退出 0 表示三项匹配，1 表示差异，2 表示无法比较，其他异常不计通过。[测试](../../conformance/http-status/test_status.py)包含返回旧答复和响应头泄露等反例。
 合成快照不能代替身份服务、持久记录、网络测试或零业务副作用实证。[独立实现及双向核对](https://github.com/open-data-agent-platform/odap-protocol/issues/6)仍待完成。
+
+## 可选的本机传输演练
+
+[传输核对 0.1-draft.1](../../conformance/http-status/exercise_tls.py)在同一合成查阅模型外加入实际双向 TLS 握手和 HTTP/1.1 报文收发。不改变本绑定，不部署接口。使用上述 Python 环境、私有临时目录和可信的 OpenSSL 3 命令（实测 3.5.6）。两个命令均可加 `--openssl PATH` 选择程序。不要使用待核材料指定的程序或信任配置。
+
+```sh
+python -I -B conformance/http-status/exercise_tls.py
+python -I -B conformance/http-status/test_tls.py -v
+```
+
+[本机测试程序](../../conformance/http-status/local_tls.py)创建一次性的测试签发方、服务端和两个客户端身份。载入 TLS 上下文后清除临时文件。仅信任测试签发方。主机名为合成标识，仅使用本机配对套接字；不接受外部目标，不部署监听服务，不接入生产身份或修改系统信任库。
+
+- 无客户端证书、服务端名称不符均应在认证阶段停止，不发送 HTTP 查询，快照读取次数为 null。
+- 另一个已认证客户端没有查阅方身份映射，应在不读取查阅索引时得到相同的不可查答复。
+- 在同一条已认证连接上重放相同的 F2 查询，依次经过无记录、可查和撤权状态。每次须读取新快照，按固定 R8 对照核验状态码、完整解析后的响应头列表（含正文长度）和正文字节。
+- 重复媒体类型头、携带内容编码、正文 4097 字节、畸形对象和不支持的扩展均须在查阅前拒绝，依次返回 415、415、413、400、422。
+
+须同时满足退出 0、matched 为真及十一项齐全。退出 1 表示存在差异，退出 2 表示无法比较。超时、报告不完整或缺少依赖均不算通过。[回归测试](../../conformance/http-status/test_tls.py)另含旧答复重放、额外响应头与断线。不能从快照读取次数推断业务副作用为零。本演练不提供通用网络服务，不是部署安全测试、独立实现或互操作证明。
