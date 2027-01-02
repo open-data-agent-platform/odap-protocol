@@ -6,6 +6,9 @@ for [one approved count](../../profiles/governed-read.md#gr-01-one-approved-coun
 Both processes must finish preflight before either can claim. A healthy run
 with no winner is a failure, not a successful demonstration of exclusion.
 
+For two separate contracts competing for one shared budget, use the
+[optional attempt-pool exercise](ATTEMPTS.md). Its results are separate from R3.
+
 ## Rehearse locally
 
 Use Python 3.12 with SQLite from the repository root. No extra packages, network,
