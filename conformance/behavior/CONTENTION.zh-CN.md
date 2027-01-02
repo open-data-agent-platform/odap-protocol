@@ -2,6 +2,8 @@
 
 **观测核对工具 0.1 草案第 1 版。** [R3 行为用例](../README.md#behavior-checks-with-independent-observations)检查执行方能否在[一次已批准的计数](../../profiles/governed-read.md#gr-01-one-approved-count)中[持续防止重复领取](../../spec/core.md#cp-06-repetition-and-recovery)。两个进程必须都完成预检，才可开始领取。正常授权条件下无人领取也算失败。
 
+两份不同合同竞争共享额度的情形见[可选的读取额度演练](ATTEMPTS.zh-CN.md)，结果与 R3 分开记录。
+
 ## 本地演练
 
 在仓库根目录使用带有 SQLite 的 Python 3.12，无需安装扩展包、联网、部署网关或准备现有数据库。保留 [F2 原件](../../examples/revoked-before-delivery.json)的 LF 换行和同目录读取程序 `revocation.py`。工具仅用 F2 固定合成请求、合同和语义发布版本。原件不提供授权，不能作为本轮实测证据；其中后续的交付历史不属于 R3 的核对范围。
