@@ -22,6 +22,19 @@ python -I -B conformance/exchange/coordinate.py prepare exercise
 
 每人只接收自己方向的九个输入文件、本说明、回件结构和约定的公开草案材料。另行交付控制文件，通过独立渠道提供可信的轮次编号和摘要。不要随附协调程序、参考实现或对方回件。草案预期公开，本演练不是盲测。
 
+## 不含代码的交接包
+
+准备完成后，由**协调方**为每位核验方分别生成一份材料。沿用干净的检出目录，保留输入原件的 LF 换行。给乙打包时，代入已保存的轮次和 `a-to-b` 对应的两项摘要；复查时再代入打包输出的 `indexSha256`。
+
+```sh
+python -I -B -S conformance/exchange/handoff.py pack exercise a-to-b RUN BATCH CONTROL_SHA256 kit-b
+python -I -B -S conformance/exchange/handoff.py verify kit-b a-to-b RUN BATCH CONTROL_SHA256 INDEX_SHA256
+```
+
+给甲打包时，换用 `b-to-a`、对应摘要和新目录 `kit-a`。协调方重建所选方向的合成输入并核对原件及另存的控制文件，只打包已固定摘要的材料，不复制整个目录。文档、声明及回件结构使用 LF 换行，记录结构与用例字节须原本相符。准备和打包仅需 Python 3.12 标准库；比较回件仍需前述依赖。
+
+打包退出 0 后，在交付前再复查一次。退出 2 时不要分发残留文件，纠正输入后另用新目录。仅向指定接收方交付该包，通过独立可信渠道传递输出的摘要凭单，另行交付对应控制文件。包内附有[接收方说明](receiver/IMPLEMENT.zh-CN.md)，不要发送仓库副本。索引只核对文件，不核实人员身份或独立性。材料完整不代表回件通过。
+
 ## 接收方
 
 1. 核对方向和轮次。将控制文件原件摘要与 `controlSha256`、清单原件摘要与 `batch` 对照。再核对控制文件里的批次、方向、轮次及 `schemaSha256` 所指的[记录结构](../../schemas/read-trace.schema.json)。先按 `inputs` 核对全部八个文件的原始字节，缺件或不符即停止。均用原始字节的 SHA-256 小写十六进制摘要，摘要不能证明发送者身份。

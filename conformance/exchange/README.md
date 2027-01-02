@@ -34,6 +34,33 @@ and convey the trusted round ID and digests through an independent channel.
 Do not include coordinator code, reference implementations or the other
 receiver's reply. This is not a blind test: the draft expectations are public.
 
+## Code-free handoff
+
+After preparation, build one verifier kit per receiver **on the coordinator
+side**. Use the same clean checkout with original LF inputs. For receiver B,
+substitute the saved run ID and the two pins for `a-to-b`. For verification
+also use `indexSha256` from the pack result.
+
+```sh
+python -I -B -S conformance/exchange/handoff.py pack exercise a-to-b RUN BATCH CONTROL_SHA256 kit-b
+python -I -B -S conformance/exchange/handoff.py verify kit-b a-to-b RUN BATCH CONTROL_SHA256 INDEX_SHA256
+```
+
+For A, use `b-to-a`, its pins and a new `kit-a` directory. The coordinator
+reconstructs the selected synthetic packet, checks its exact files and
+separate control, and includes only pinned materials, never a directory
+copy. Documentation, notices and reply schema use LF. The trace schema
+and case bytes must already match. Preparation and handoff use only the
+Python 3.12 standard library; comparison still needs the dependency above.
+
+On exit 0, verify the kit again just before transfer. On exit 2, do not
+distribute any partial output; correct the inputs and use a new directory.
+Send the kit only to its intended receiver. Convey the printed receipt
+separately over the trusted channel and the corresponding control file
+outside the kit. The [receiver brief](receiver/IMPLEMENT.md) is included.
+Do not send this checkout. The index binds files, not the identity or
+independence of a reviewer. A matching kit is not a passing reply.
+
 ## Receiver
 
 1. Check the direction, round ID, SHA-256 of the original control bytes
