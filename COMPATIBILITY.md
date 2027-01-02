@@ -1,0 +1,63 @@
+# ODAP compatibility matrix
+
+[Chinese edition](COMPATIBILITY.zh-CN.md) | [Protocol overview](README.md) | [Machine-readable observation](conformance/python/paid-orders-review-2.result.json)
+
+**2027-01-02 · Maintainer check using synthetic data.** The Gateway replay
+succeeded in its own format. The unchanged replay file did **not** parse as
+a Governed Read history. These are separate results, not a certification.
+
+## What was compared
+
+| Repository and pinned source | Role in this record |
+| --- | --- |
+| [Protocol 0a94df1](https://github.com/open-data-agent-platform/odap-protocol/tree/0a94df198e7949353219b44ebd26b70332d89cd7) | Reader, schema and cases: Core 1.0-draft.1, Governed Read 0.1-draft.1, JSON file 0.1-draft.1 |
+| [Gateway 5972158](https://github.com/open-data-agent-platform/odap-gateway/tree/5972158a5e27aec546793fb6fe8d53947161aa6e) | Producer: 0.3.0-preview.1 line, synthetic paid-orders replay, format `paid-orders-review-2` |
+| [Awesome ODAP 5baee07](https://github.com/open-data-agent-platform/awesome-odap/tree/5baee077f59e8b457741ef47c73d6d33bf0f095c) | Directory and principles only; no producer or reader role |
+
+The [original proposal](https://github.com/open-data-agent-platform/odap-protocol/tree/14f6b35c53aa9c26c0e22370e80644c8178ddf71)
+and the later reader snapshot have different purposes. The comparison
+script and report accompany this matrix; they were not part of the original proposal.
+
+## Findings by direction and scope
+
+| Producer → consumer or role | Status | Observation and limit |
+| --- | --- | --- |
+| Protocol examples → [file reader](conformance/python/README.md) | Verified locally | 8/8 [F cases](conformance/README.md) matched, including expected rejections. F1 and F2: `LINKED`. F5: `REFERENCE_CONFLICT` despite a valid shape. No proof of issuer, job or delivery. |
+| Gateway replay → [Gateway reviewer](https://github.com/open-data-agent-platform/odap-gateway/tree/5972158a5e27aec546793fb6fe8d53947161aa6e/examples/governed-read/paid-orders) | Verified locally | Original and fresh checks passed. SQLite and synthetic callbacks, not provider execution. |
+| Unmodified Gateway rerun → [B-01](bindings/json.md) | Failed | `INVALID_MESSAGE`, exit 1. No version tuple or required extensions at the root. No B-02 linkage or B-03 external evidence conclusion. |
+| Gateway → mapped F1/F2/F5 | Pending | No mapping applied. A multi-scenario amount calculation is not a single count history. Do not insert missing events, actors or permissions. |
+| Protocol file → Gateway verifier | Not tested | No reverse-direction result follows from the native export check. |
+| [Behavior reviewers](conformance/behavior/README.md) → implementation evidence | Partial | R1–R6 tools published. R7 (tenant boundary) and R8 (status visibility) have proposed outcomes, not runnable reviewers in the pinned snapshot. Gateway behavior not measured by this comparison. |
+| [Two-way exchange](conformance/exchange/README.md) between independent implementations | Pending | Tooling is available. No independent implementation pair or two-way outcome is established here. [Report a run](https://github.com/open-data-agent-platform/odap-protocol/issues/6). |
+| Directory listings, live HTTP and MCP calls | Outside scope | A listing is not conformance. This file binding does not define a live API. |
+
+## Reproduce the observation
+
+1. Use the [pinned Gateway checkout](https://github.com/open-data-agent-platform/odap-gateway/tree/5972158a5e27aec546793fb6fe8d53947161aa6e/examples/governed-read/paid-orders) with Node.js 24.22.1.
+   Follow its installation and build instructions. Use a fresh kit directory.
+   From the verified kit, run `node review.mjs MANIFEST_SHA256 --save-rerun ../rerun.json`
+   with the independently retained manifest digest. Require exit 0, `fixedAndFresh: true`,
+   and the matching manifest. Keep the emitted `rerun.traceSha256` separately.
+2. From the Protocol checkout containing this page, use the [Python 3.12 setup](conformance/python/README.md).
+   Use only the new synthetic file. Replace both arguments below with its
+   actual path and SHA-256 from the reviewer, not the example report's digest.
+
+```sh
+python -I -B conformance/python/run.py
+python -I -B conformance/python/compare_export.py PATH_TO_RERUN TRACE_SHA256
+```
+
+The first command should exit 0. The second reports the raw parse outcome:
+1 means rejection (observed here), 2 means unusable input or controls, and
+0 would mean structure only. Unexpected exits or missing reports are not passes.
+The [probe](conformance/python/compare_export.py) checks the digest and known synthetic
+envelope, not authenticity. It reads the original bytes, never executes a trace,
+and reports only known key names and outcomes. All 14 source keys are unmapped;
+all 13 required root keys are missing. Nested names are not equivalent fields.
+Fresh identifiers and digests vary between runs.
+
+Retain negative results. For a new observation record the revision of each side,
+roles, direction, affiliation, environment, commands, exits and evidence.
+Keep any transformation separate from the original, with its version, omissions
+and disagreements. Distinguish maintainer checks, independent reruns, independent
+implementations and two-way exchanges. [Licensing](LICENSE-SPEC) is a separate question.

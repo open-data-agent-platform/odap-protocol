@@ -1,0 +1,79 @@
+{
+  "recorded": "2027-01-02",
+  "review": "maintainer-synthetic",
+  "gateway": "5972158a5e27aec546793fb6fe8d53947161aa6e",
+  "protocolReader": "0a94df198e7949353219b44ebd26b70332d89cd7",
+  "environment": {
+    "node": "v24.22.1",
+    "python": "3.12.16",
+    "jsonschema": "4.26.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "gatewayReview": {
+    "manifestSha256": "d140c2ca741613a8a3ce942b0762673d3f4035d14234dbaf995fbdd11d2aacbf",
+    "fixedAndFresh": true,
+    "providerExecution": false,
+    "exitCode": 0
+  },
+  "comparison": {
+    "exitCode": 1,
+    "report": {
+      "kind": "native-envelope-comparison",
+      "inputSha256": "d55dab5e47e08c01eb2030f372a34e84d6425d5ef8ffc5c6f682502755a00072",
+      "sourceFormat": "paid-orders-review-2",
+      "target": {
+        "coreVersion": "1.0-draft.1",
+        "profileVersion": "governed-read:0.1-draft.1",
+        "bindingVersion": "json-file:0.1-draft.1"
+      },
+      "direction": "gateway-export-to-json-file",
+      "fileControls": {
+        "F1": "LINKED",
+        "F2": "LINKED",
+        "F3": "INVALID_MESSAGE",
+        "F4": "UNSUPPORTED",
+        "F5": "REFERENCE_CONFLICT",
+        "F6": "HISTORY_GAP",
+        "F7": "INVALID_TRANSITION",
+        "F8": "DUPLICATE"
+      },
+      "nativeParse": "INVALID_MESSAGE",
+      "missingRequiredRootKeys": [
+        "bindingVersion",
+        "contract",
+        "coreVersion",
+        "decision",
+        "intentId",
+        "profileVersion",
+        "queries",
+        "release",
+        "reports",
+        "request",
+        "requestId",
+        "requiredExtensions",
+        "tenantId"
+      ],
+      "unmappedRootKeys": [
+        "definition",
+        "expiry",
+        "paid",
+        "providerExecution",
+        "reapproved",
+        "recovery",
+        "refused",
+        "replacement",
+        "revised",
+        "revoked",
+        "rows",
+        "stale",
+        "synthetic",
+        "version"
+      ],
+      "mappingApplied": false,
+      "behavior": "NOT_TESTED",
+      "origin": "INSUFFICIENT_EVIDENCE",
+      "independentInterop": "NOT_TESTED"
+    }
+  }
+}

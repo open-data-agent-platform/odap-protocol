@@ -1,0 +1,52 @@
+# ODAP 跨仓库兼容性矩阵
+
+[英文版](COMPATIBILITY.md) | [协议概览](README.zh-CN.md) | [结构化观测记录](conformance/python/paid-orders-review-2.result.json)
+
+**2027 年 1 月 2 日，维护方合成数据自查。** 网关按自身格式复跑成功，但原样输出不能作为受控读取的单请求历史直接解析。
+这是两个不同的结果，不是认证结论。
+
+## 核对基线
+
+| 仓库与固定版本 | 角色 |
+| --- | --- |
+| [协议 0a94df1](https://github.com/open-data-agent-platform/odap-protocol/tree/0a94df198e7949353219b44ebd26b70332d89cd7) | 读取器、结构定义及用例。核心协议 1.0-draft.1、受控读取 0.1-draft.1、JSON 文件绑定 0.1-draft.1 |
+| [网关 5972158](https://github.com/open-data-agent-platform/odap-gateway/tree/5972158a5e27aec546793fb6fe8d53947161aa6e) | 输出方。0.3.0-preview.1 系列，合成已付款订单演练，格式为 `paid-orders-review-2` |
+| [生态名录 5baee07](https://github.com/open-data-agent-platform/awesome-odap/tree/5baee077f59e8b457741ef47c73d6d33bf0f095c) | 仅提供名录与原则，不是收发方 |
+
+[原始评议稿](https://github.com/open-data-agent-platform/odap-protocol/tree/14f6b35c53aa9c26c0e22370e80644c8178ddf71)与后续读取器快照用途不同。
+比较脚本和报告随本矩阵提供，不属于原始评议稿。
+
+## 按方向与范围记录结果
+
+| 输出方 → 接收方或角色 | 状态 | 实测与限制 |
+| --- | --- | --- |
+| 协议示例 → [文件读取器](conformance/python/README.zh-CN.md) | 本地已验证 | [八个文件用例](conformance/README.md)均符合预期，包括应拒绝的反例。F1、F2 返回 `LINKED`，F5 结构有效但返回 `REFERENCE_CONFLICT`。不能证明签发来源、作业或交付。 |
+| 网关演练 → [网关自带核验器](https://github.com/open-data-agent-platform/odap-gateway/tree/5972158a5e27aec546793fb6fe8d53947161aa6e/examples/governed-read/paid-orders) | 本地已验证 | 固定记录与新复跑均通过。仅使用本地 SQLite 和合成回调，不是真实服务执行。 |
+| 网关复跑原件 → [文件解析 B-01](bindings/json.md) | 失败 | 返回 `INVALID_MESSAGE`，退出码 1。顶层缺版本组合和必需扩展声明。不能据此判断 B-02 引用关系和 B-03 外部证据。 |
+| 网关 → 映射后的 F1、F2、F5 | 待验证 | 本次未转换。多场景金额计算不等于单次计数历史。不得补造事件、身份或授权。 |
+| 协议文件 → 网关核验器 | 未测试 | 原件导入结果不能推断反向结果。 |
+| [行为核对工具](conformance/behavior/README.zh-CN.md) → 实现证据 | 部分具备 | 已发布 R1 至 R6 工具。固定快照中，R7（租户边界）、R8（状态可见性）有预期，尚无可运行核对器。本次未测网关行为。 |
+| 不同实现之间的[双向交换](conformance/exchange/README.zh-CN.md) | 待验证 | 工具已发布，尚无据此确认的独立实现组合及双向结果。[提交复跑反馈](https://github.com/open-data-agent-platform/odap-protocol/issues/6)。 |
+| 名录收录、在线 HTTP 与 MCP 调用 | 范围外 | 收录不等于符合协议。文件绑定未定义在线接口。 |
+
+## 复跑步骤
+
+1. 使用 Node.js 24.22.1，按[固定版本网关指南](https://github.com/open-data-agent-platform/odap-gateway/tree/5972158a5e27aec546793fb6fe8d53947161aa6e/examples/governed-read/paid-orders)安装并构建到新目录。
+   在已核实的演练包中运行 `node review.mjs MANIFEST_SHA256 --save-rerun ../rerun.json`，用另行保存的清单摘要替换占位符。
+   必须退出 0、报告 `fixedAndFresh: true` 且清单摘要相符。单独保留本次输出的 `rerun.traceSha256`。
+2. 在包含本页的协议仓库中按[离线核验说明](conformance/python/README.zh-CN.md)准备 Python 3.12 环境。
+   仅使用刚生成的合成原件，下方两个参数分别换成实际文件路径及网关核验器返回的摘要，不可直接沿用示例报告的摘要。
+
+```sh
+python -I -B conformance/python/run.py
+python -I -B conformance/python/compare_export.py PATH_TO_RERUN TRACE_SHA256
+```
+
+第一条命令应退出 0。第二条命令退出 1 表示格式被拒绝（本次实测），2 表示输入或对照不可用，0 也只表示结构可解析。
+异常退出或报告缺失不计通过。[比较工具](conformance/python/compare_export.py)核对摘要与已知合成外层格式，不验证来源真实性。
+它只读取原件，不执行档案内容，只报告已知字段名及结论。14 个源字段均未映射，目标要求的 13 个顶层字段全部缺失。
+嵌套对象中出现同名字段不代表含义相同。每次复跑的标识及摘要会变化。
+
+保留失败记录。后续按双方版本、角色、方向、关联关系、环境、命令、退出码与证据另记结果。
+如有转换，单列版本、遗漏项与差异，保留原件。维护方自查、独立复跑、独立实现和双向互操作分别计证。
+[材料许可](LICENSE-SPEC)不属于兼容性结论。
