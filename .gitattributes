@@ -1,0 +1,3 @@
+/schemas/read-trace.schema.json text eol=lf
+/examples/revoked-before-claim.json text eol=lf
+/examples/revoked-before-delivery.json text eol=lf
