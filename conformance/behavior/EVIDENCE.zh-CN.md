@@ -4,6 +4,8 @@
 
 **可选核对工具草案 `f2-evidence-review:0.1-draft.1`。** 本演练针对[证据边界议题](https://github.com/open-data-agent-platform/odap-protocol/issues/5)，核对 [CP-07](../../spec/core.md#cp-07-evidence-receipt) 和 [B-03](../../bindings/json.md#b-03-trust-and-limits)，不修改现有绑定。[F2 原件](../../examples/revoked-before-delivery.json)记载作业成功，随后拒绝交付。改变复核材料不能改写这份历史。
 
+可选的[档案签发者核对](../origin/README.zh-CN.md)只检查针对 F1 和 F2 原件的单独声明，不认证下文的 R2 观测记录。
+
 ## 如何复跑
 
 按[文件检查说明](../python/README.zh-CN.md)准备带 SQLite 和 jsonschema 的 Python 3.12 环境。从仓库根目录选择一个不存在的目录，无需账号、网关或在线后端。第一条命令生成本地合成观测，请另外保管打印的轮次标识及索引摘要。
