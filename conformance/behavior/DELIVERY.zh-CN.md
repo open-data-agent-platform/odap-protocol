@@ -2,6 +2,8 @@
 
 **观测核对工具 0.1 草案第 1 版。** 本工具对照 [R2 行为用例](../README.md#behavior-checks-with-independent-observations)与 [F2 原件](../../examples/revoked-before-delivery.json)。与 [R1](README.zh-CN.md) 不同，授权已经领取，作业已经成功。接收方在交付前失去权限，最终拒绝不能抹去成功记录，也不能将作业改写为失败。参见[证据与交付条款](../../profiles/governed-read.md#gr-02-evidence-and-delivery)。
 
+同一份轨迹的结构、关联、来源、执行和交付如何分别判断，参见[五项证据核对](EVIDENCE.zh-CN.md)。
+
 ## 本地演练
 
 在仓库根目录使用带有 SQLite 的 Python 3.12，保留 F2 原件的 LF 换行和同目录的观测读取程序 `revocation.py`。无需安装扩展包、联网或部署网关。
