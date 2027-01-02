@@ -46,3 +46,14 @@ python -I -B conformance/exchange/coordinate.py compare exercise RUN SHA_A_TO_B 
 保留提交、环境、命令、耗时、退出码与报告，另记实现来源、共享逻辑、利益关系和局限。成功比较时，独立复核和互操作结论仍为空。工具不验证身份，也不能证明查询实际执行、被阻止或发生披露。
 
 维护方回归命令 `python -I -B conformance/exchange/test_coordinate.py` 在两侧使用同一随附读取器，不属于独立接收方演练。
+
+## 可选参考回件
+
+维护方对照时沿用上文环境，代入可信轮次和**当前方向**的两个摘要。换向时同时替换四处 `b-to-a`，改用另一方向的摘要。
+
+```sh
+python -I -B conformance/exchange/respond.py exercise/b-to-a exercise/b-to-a.control.json b-to-a RUN BATCH CONTROL_SHA256 exercise/b-to-a.reply.json
+python -I -B conformance/exchange/test_respond.py
+```
+
+[随附读取器](../python/README.zh-CN.md) 按原字节和控制范围自行判断，不导入协调器，也不读取预期答案。输出须为输入目录之外的新文件。退出 0 只表示写出八行，不表示八项都应接受。退出 1 留下不完整回件（未接受 F1 时省略 F8）；退出 2 表示无可用回件。仅将已写出的完整或不完整回件的 `replySha256` 交给协调器。独立交接不含此工具。回件和文件比较均不能证明外部行为。
