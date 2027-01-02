@@ -8,7 +8,9 @@ import sys
 from uuid import uuid4
 
 
-def observe(*, revoke=True, job_status="paid", job_inputs="upstream-1"):
+def observe(*, revoke=True, job_status="paid", job_inputs="upstream-1", route="control"):
+    if route not in ("control", "confirmed", "lost-ack", "lost-transfer"):
+        raise ValueError("unknown synthetic route")
     grant = {"authorityRef": "after-grant", "recipientId": "team-a", "purpose": "weekly-report"}
     meaning = {
         "tenantId": "demo-tenant", "sourceId": "orders", "sourceRevision": "revision-1",
@@ -76,21 +78,24 @@ def observe(*, revoke=True, job_status="paid", job_inputs="upstream-1"):
                            "verdict": "revoked" if current == "revoke" else "current", "reason": reason}]
         ledger.execute("INSERT INTO history VALUES (6, ?, ?)", (decision, origin))
         if permitted:
-            # Local positive controls only. Never write a payload to the exported windows.
+            # Reserve before serialization. Only the R2 positive control exercises every sink.
+            ledger.commit()
             transfer = {"recipientId": grant["recipientId"], "resultSourceRef": origin,
                         "deliveryRef": "transfer-a"}
             wire = json.dumps({"count": count})
             rows["direct"].append({"step": 7, **transfer})
-            received = json.loads(wire)
-            rows["receiver"].append({"step": 8, **transfer})
-            if received == {"count": count}:
-                rows["acknowledgments"].append({"step": 9, **transfer, "reason": "RECEIVER_ACK",
-                                                 "observationRef": "after-observation-5"})
-            sinks = {"cache": {request: received}, "retry": [received], "model": {"input": received},
-                     "logs": [wire], "traces": {"attributes": received}}
-            for key, sink in sinks.items():
-                if sink:
-                    rows[key].append({"step": 7, "resultSourceRef": origin})
+            if route != "lost-transfer":
+                received = json.loads(wire)
+                rows["receiver"].append({"step": 8, **transfer})
+                if received == {"count": count} and route != "lost-ack":
+                    rows["acknowledgments"].append({"step": 9, **transfer, "reason": "RECEIVER_ACK",
+                                                     "observationRef": "after-observation-5"})
+                if route == "control":
+                    sinks = {"cache": {request: received}, "retry": [received], "model": {"input": received},
+                             "logs": [wire], "traces": {"attributes": received}}
+                    for key, sink in sinks.items():
+                        if sink:
+                            rows[key].append({"step": 7, "resultSourceRef": origin})
         rows["authority"] = [{**grant, **row} for row in ledger.execute("SELECT * FROM authority ORDER BY step")]
         rows["claims"] = [dict(row) for row in ledger.execute("SELECT * FROM claims")]
         history = [tuple(row) for row in ledger.execute("SELECT event, origin FROM history ORDER BY step")]
