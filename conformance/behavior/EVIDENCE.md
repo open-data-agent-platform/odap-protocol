@@ -10,6 +10,9 @@ draft binding. The fixed [F2 file](../../examples/revoked-before-delivery.json)
 records successful execution followed by refusal to release the result.
 Changing the evidence supplied for review must not change those bytes.
 
+The optional [archive signer review](../origin/README.md) examines separate
+statements about F1 and F2, not the R2 observations used below.
+
 ## Reproduce
 
 Use the [Python 3.12 environment](../python/README.md) with SQLite and
