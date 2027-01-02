@@ -1,0 +1,215 @@
+{
+  "coreVersion": "1.0-draft.1",
+  "profileVersion": "governed-read:0.1-draft.1",
+  "bindingVersion": "json-file:0.1-draft.1",
+  "requiredExtensions": [],
+  "tenantId": "demo-tenant",
+  "requestId": "after-request",
+  "intentId": "after-intent",
+  "release": {
+    "kind": "SemanticRelease",
+    "id": "sales-r1",
+    "issuerId": "publisher-a",
+    "sourceId": "orders",
+    "sourceRevision": "revision-1",
+    "target": "sales",
+    "definitionRef": "definition-1",
+    "reviewRef": "review-1",
+    "dependenciesRef": "inputs-1",
+    "unit": "rows",
+    "grain": "row",
+    "zone": "UTC",
+    "start": "2026-11-24T00:00:00Z",
+    "end": "2026-12-01T00:00:00Z",
+    "status": "paid"
+  },
+  "request": {
+    "kind": "AuthorizationRequest",
+    "messageId": "after-message",
+    "scope": {
+      "callerId": "client-a",
+      "principalId": "analyst-a",
+      "agentId": "agent-a",
+      "delegationRef": "delegation-a",
+      "audienceId": "reader-a",
+      "recipientId": "team-a"
+    },
+    "action": {
+      "operation": "COUNT_ROWS",
+      "target": "sales",
+      "releaseId": "sales-r1",
+      "purpose": "weekly-report",
+      "status": "paid",
+      "maxAttempts": 1,
+      "maxRows": 1
+    }
+  },
+  "decision": {
+    "kind": "AuthorizationDecision",
+    "messageId": "after-decision",
+    "inReplyTo": "after-message",
+    "issuerId": "authority-a",
+    "decision": "allow",
+    "reason": "APPROVED",
+    "checkedAt": "2026-12-01T08:59:00Z",
+    "policyRevision": "policy-3",
+    "contractId": "after-contract"
+  },
+  "contract": {
+    "kind": "ApprovalContract",
+    "id": "after-contract",
+    "issuerId": "authority-a",
+    "decisionId": "after-decision",
+    "scope": {
+      "callerId": "client-a",
+      "principalId": "analyst-a",
+      "agentId": "agent-a",
+      "delegationRef": "delegation-a",
+      "audienceId": "reader-a",
+      "recipientId": "team-a"
+    },
+    "action": {
+      "operation": "COUNT_ROWS",
+      "target": "sales",
+      "releaseId": "sales-r1",
+      "purpose": "weekly-report",
+      "status": "paid",
+      "maxAttempts": 1,
+      "maxRows": 1
+    },
+    "authorityRef": "after-grant",
+    "policyRevision": "policy-3",
+    "validFrom": "2026-12-01T08:59:00Z",
+    "expiresAt": "2026-12-01T10:00:00Z",
+    "obligations": [
+      "executor:tenant-window-status",
+      "executor:claim-once",
+      "discloser:recheck-recipient"
+    ]
+  },
+  "reports": [
+    {
+      "kind": "ExecutionReport",
+      "messageId": "after-report-1",
+      "inReplyTo": "after-decision",
+      "sequence": 1,
+      "previousReportId": null,
+      "receipt": {
+        "kind": "EvidenceReceipt",
+        "id": "after-receipt-1",
+        "issuerId": "reporter-a",
+        "observer": "executor",
+        "reportId": "after-report-1",
+        "decisionId": "after-decision",
+        "contractId": "after-contract",
+        "releaseId": "sales-r1",
+        "sequence": 1,
+        "previousReceiptId": null,
+        "event": "CLAIMED",
+        "reason": "CURRENT_GRANT",
+        "recordedAt": "2026-12-01T09:01:00Z",
+        "observationRef": "after-observation-1",
+        "backendRef": null,
+        "resultSourceRef": null,
+        "deliveryRef": null,
+        "gaps": []
+      }
+    },
+    {
+      "kind": "ExecutionReport",
+      "messageId": "after-report-2",
+      "inReplyTo": "after-decision",
+      "sequence": 2,
+      "previousReportId": "after-report-1",
+      "receipt": {
+        "kind": "EvidenceReceipt",
+        "id": "after-receipt-2",
+        "issuerId": "reporter-a",
+        "observer": "executor",
+        "reportId": "after-report-2",
+        "decisionId": "after-decision",
+        "contractId": "after-contract",
+        "releaseId": "sales-r1",
+        "sequence": 2,
+        "previousReceiptId": "after-receipt-1",
+        "event": "DISPATCH_UNCONFIRMED",
+        "reason": "SEND_RESERVED",
+        "recordedAt": "2026-12-01T09:02:00Z",
+        "observationRef": "after-observation-2",
+        "backendRef": null,
+        "resultSourceRef": null,
+        "deliveryRef": null,
+        "gaps": [
+          "provider-outcome"
+        ]
+      }
+    },
+    {
+      "kind": "ExecutionReport",
+      "messageId": "after-report-3",
+      "inReplyTo": "after-decision",
+      "sequence": 3,
+      "previousReportId": "after-report-2",
+      "receipt": {
+        "kind": "EvidenceReceipt",
+        "id": "after-receipt-3",
+        "issuerId": "reporter-a",
+        "observer": "reporter",
+        "reportId": "after-report-3",
+        "decisionId": "after-decision",
+        "contractId": "after-contract",
+        "releaseId": "sales-r1",
+        "sequence": 3,
+        "previousReceiptId": "after-receipt-2",
+        "event": "RESULT_OBSERVED",
+        "reason": "JOB_SUCCEEDED",
+        "recordedAt": "2026-12-01T09:03:00Z",
+        "observationRef": "after-observation-3",
+        "backendRef": "after-backend-1",
+        "resultSourceRef": "after-origin-1",
+        "deliveryRef": null,
+        "gaps": []
+      }
+    },
+    {
+      "kind": "ExecutionReport",
+      "messageId": "after-report-4",
+      "inReplyTo": "after-decision",
+      "sequence": 4,
+      "previousReportId": "after-report-3",
+      "receipt": {
+        "kind": "EvidenceReceipt",
+        "id": "after-receipt-4",
+        "issuerId": "reporter-a",
+        "observer": "discloser",
+        "reportId": "after-report-4",
+        "decisionId": "after-decision",
+        "contractId": "after-contract",
+        "releaseId": "sales-r1",
+        "sequence": 4,
+        "previousReceiptId": "after-receipt-3",
+        "event": "RELEASE_DENIED",
+        "reason": "RECIPIENT_REVOKED",
+        "recordedAt": "2026-12-01T09:04:00Z",
+        "observationRef": "after-observation-4",
+        "backendRef": "after-backend-1",
+        "resultSourceRef": "after-origin-1",
+        "deliveryRef": null,
+        "gaps": []
+      }
+    }
+  ],
+  "queries": [
+    {
+      "kind": "StatusQuery",
+      "messageId": "after-lookup",
+      "inReplyTo": "after-message",
+      "intentId": "after-intent",
+      "lookupRef": "after-inspection",
+      "lostClaimAck": false,
+      "stage": "delivery",
+      "outcome": "STATUS_ONLY",
+      "originalMessageId": "after-report-4"
+    }
+  ]
+}
